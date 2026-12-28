@@ -3,10 +3,13 @@ name: Publish to JSR
 on:
   release:
     types: [created]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -16,6 +19,7 @@ jobs:
       - run: npm test
 
   publish:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,4 +30,4 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npx jsr publish
+      - run: npx --yes jsr publish

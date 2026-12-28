@@ -1,10 +1,12 @@
-# @goker/qr-code
+<a href="https://goker.dev">
+  <img align="right" src="./assets/logo-animation.svg" width="44" alt="goker" />
+</a>
 
-[![npm](https://img.shields.io/npm/v/@goker/qr-code?label=npm)](https://www.npmjs.com/package/@goker/qr-code)
-[![JSR](https://jsr.io/badges/@goker/qr-code)](https://jsr.io/@goker/qr-code)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![buy me a coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-support-yellow)](https://www.buymeacoffee.com/goker)
-[![github sponsor](https://img.shields.io/badge/sponsor-github-black)](https://github.com/sponsors/gokerDEV)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111113.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/@goker/qr-code?label=npm&color=111113)](https://www.npmjs.com/package/@goker/qr-code)
+[![JSR](https://img.shields.io/jsr/v/%40goker/qr-code?label=jsr&color=111113)](https://jsr.io/@goker/qr-code)
+
+# @goker/qr-code
 
 **Minimal SVG Output Library (Powered by [`qr-core`](https://github.com/gokerDEV/qr-core))**
 
@@ -194,6 +196,13 @@ npx serve .
 
 Then open `http://localhost:3000/demo/` in your browser.
 
-## License
+---
 
-MIT
+If you love free and open source software, [support me on GitHub](https://github.com/sponsors/gokerDEV).
+
+---
+<p>
+  <a href="https://goker.dev">
+    <img src="./assets/logo.svg" height="28" alt="goker" align="right" />
+  </a>
+</p>

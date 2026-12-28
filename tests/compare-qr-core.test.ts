@@ -57,4 +57,40 @@ describe("qr-core vs qrcode full matrix comparison", () => {
 			`Matrix diffs (first ${diffs.length}):\n${diffs.join("\n")}`,
 		).toEqual([]);
 	});
+
+	it("should match module-by-module across all 32 (ecc, mask) pairs", () => {
+		const text = "hello world";
+		const bytes = Array.from(new TextEncoder().encode(text));
+		const eccMap = {
+			L: qrcodegen.QrCode.Ecc.LOW,
+			M: qrcodegen.QrCode.Ecc.MEDIUM,
+			Q: qrcodegen.QrCode.Ecc.QUARTILE,
+			H: qrcodegen.QrCode.Ecc.HIGH,
+		} as const;
+
+		for (const ecc of ["L", "M", "Q", "H"] as const) {
+			for (const mask of [0, 1, 2, 3, 4, 5, 6, 7] as const) {
+				const core = encode(text, { ecc, mask, mode: "byte", strict: true });
+				const seg = qrcodegen.QrSegment.makeBytes(bytes);
+				const other = qrcodegen.QrCode.encodeSegments(
+					[seg],
+					eccMap[ecc],
+					core.version,
+					core.version,
+					mask,
+					false,
+				);
+
+				const diffs = diffMatrices(
+					(x, y) => core.matrix.get(x, y),
+					(x, y) => (other.getModule(x, y) ? 1 : 0),
+					core.size,
+				);
+				expect(
+					diffs,
+					`Matrix diffs for ecc=${ecc} mask=${mask}:\n${diffs.join("\n")}`,
+				).toEqual([]);
+			}
+		}
+	});
 });
